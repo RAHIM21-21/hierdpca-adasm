@@ -1,24 +1,33 @@
-# HierDPCA in Python — ADASM 2026-27
+# HierDPCA in Python
 
-Python implementation of Cavicchia, Vichi & Zaccaria (2022), *Hierarchical disjoint principal component analysis*, AStA.
+Code for our ADASM presentation (Sapienza, 2026-27) on the paper by Cavicchia, Vichi and Zaccaria (2022), *Hierarchical disjoint principal component analysis*, AStA Advances in Statistical Analysis.
 
-| File | What it is |
-|---|---|
-| `HierDPCA_analysis.ipynb` / `.html` | Full analysis with outputs (open the .html if you don't have Jupyter) |
-| `hierdpca.py` | The library: `dpca`, `vichi_hdpca` (port of Prof. Vichi's `HDPCA.m`), `hierdpca` (full paper algorithm), CZZ test, comparisons, plots |
-| `simulation.py` | Reduced replication of Sect. 4 (`python simulation.py 200`, ~5 min) |
-| `simulation_results.csv` | Results used in the notebook |
-| `qol_composite_indicators.csv` | Composite indicators per country (single / set / hierarchy) |
-| `data/` | Course data: Wholesale (`PresentationDatasetCDPCA.m`), Quality of Life of Countries 2026 |
-| `figures/` | PNGs for the slides |
+We didn't have MATLAB, so we rewrote the method in Python. `hierdpca.py` has the DPCA step, a port of Prof. Vichi's `HDPCA.m` from the course, and the full hierarchical algorithm from the paper (including the Chen-Zhang-Zhong test). The notebook runs everything on two datasets from the course: Wholesale Customers and Quality of Life of Countries 2026.
 
-Setup: `pip install numpy scipy pandas matplotlib scikit-learn factor_analyzer jupyter`
+## Files
 
-Quick use:
+- `HierDPCA_analysis.ipynb`: the full analysis. If you don't have Jupyter, download `HierDPCA_analysis.html` and open it in your browser to see the same results.
+- `hierdpca.py`: all the functions used in the notebook.
+- `simulation.py`: our smaller version of the simulation study in Section 4 of the paper. Takes about 5 minutes (`python simulation.py 200`). Results are saved in `simulation_results.csv`.
+- `qol_composite_indicators.csv`: the composite indicators we get for each country.
+- `data/`: the datasets, taken from the course Classroom.
+- `figures/`: the plots made by the notebook.
+
+## Running it
+
+```
+pip install numpy scipy pandas matplotlib scikit-learn factor_analyzer jupyter
+jupyter notebook HierDPCA_analysis.ipynb
+```
+
+Then Kernel > Restart & Run All. If Jupyter crashes with a `jinja2` / `markupsafe` error, run `pip install --upgrade jinja2` and try again.
+
+Small example:
+
 ```python
 from hierdpca import *
 X = load_matlab_matrix("data/PresentationDatasetCDPCA.m")[:, 2:]
-res = hierdpca(X, var_names=["Fresh","Milk","Grocery","Frozen","Detergents_Paper","Delicassen"])
-print(summary(res)); print(res.M, res.beta_std)
-v = vichi_hdpca(X, 2)          # same output tables as HDPCA(X,2) in MATLAB
+res = hierdpca(X, var_names=["Fresh", "Milk", "Grocery", "Frozen", "Detergents_Paper", "Delicassen"])
+print(summary(res))
+v = vichi_hdpca(X, 2)   # same tables as HDPCA(X, 2) in MATLAB
 ```
